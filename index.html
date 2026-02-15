@@ -72,11 +72,43 @@ canvas{border-radius:12px;display:block;image-rendering:pixelated}
 /* Back link */
 .back{position:fixed;top:1rem;left:1rem;color:#444;text-decoration:none;font-size:0.75rem;font-weight:600;z-index:50}
 .back:hover{color:#888}
+
+/* How to play overlay */
+.how-overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.92);
+  display:flex;align-items:center;justify-content:center;z-index:300;backdrop-filter:blur(6px)}
+.how-overlay.hidden{display:none}
+.how-box{background:#111;border:1px solid #222;border-radius:20px;padding:2rem;max-width:340px;width:90%;text-align:center}
+.how-box h2{font-size:1.4rem;font-weight:900;margin-bottom:1rem}
+.how-box h2 span{background:linear-gradient(135deg,#ff6b6b,#ffd93d,#6bcb77,#4d96ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.how-box .steps{text-align:left;margin-bottom:1.2rem}
+.how-box .step{display:flex;gap:0.6rem;margin-bottom:0.7rem;font-size:0.82rem;color:#aaa;line-height:1.5}
+.how-box .step-num{background:#1a1a1a;color:#fff;font-weight:800;width:24px;height:24px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:0.7rem}
+.how-box .tip{font-size:0.72rem;color:#555;margin-bottom:1.2rem}
+.how-box .play-btn{background:linear-gradient(135deg,#ff6b6b,#4d96ff);color:#fff;border:none;border-radius:12px;
+  padding:0.7rem 2rem;font-family:inherit;font-size:0.95rem;font-weight:800;cursor:pointer;transition:transform .15s;width:100%}
+.how-box .play-btn:hover{transform:scale(1.05)}
+.how-box .play-btn:active{transform:scale(0.97)}
 </style>
 </head>
 <body>
 
 <a href="https://froogooofficial.github.io/games/" class="back">← Games</a>
+
+<!-- How to Play -->
+<div class="how-overlay" id="howOverlay">
+  <div class="how-box">
+    <h2>How to Play <span>Flood</span></h2>
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><div>Your territory starts at the <strong style="color:#fff">top-left corner</strong>.</div></div>
+      <div class="step"><div class="step-num">2</div><div>Tap a <strong style="color:#fff">color button</strong> below the board to change your territory to that color.</div></div>
+      <div class="step"><div class="step-num">3</div><div>Adjacent tiles of the same color <strong style="color:#fff">join your territory</strong> — it grows!</div></div>
+      <div class="step"><div class="step-num">4</div><div>Fill the <strong style="color:#fff">entire board</strong> with one color to win. Fewer moves = more stars ⭐</div></div>
+    </div>
+    <div class="tip">Tip: Plan ahead — try to absorb the largest groups first.</div>
+    <button class="play-btn" id="startBtn">Let's Play 🎨</button>
+  </div>
+</div>
 
 <div class="header">
   <h1><span>Flood</span></h1>
@@ -99,6 +131,7 @@ canvas{border-radius:12px;display:block;image-rendering:pixelated}
   <button class="btn size-btn" data-size="14">14×14</button>
   <button class="btn size-btn" data-size="18">18×18</button>
   <button class="btn" id="newBtn">New Game</button>
+  <button class="btn" id="helpBtn">?</button>
 </div>
 
 <!-- Win Modal -->
@@ -379,6 +412,20 @@ document.querySelectorAll('.size-btn').forEach(btn => {
     level = 1;
     initBoard();
   });
+});
+
+// How to play overlay
+const howOverlay = document.getElementById('howOverlay');
+const hasPlayed = localStorage.getItem('flood-played');
+if (hasPlayed) howOverlay.classList.add('hidden');
+
+document.getElementById('startBtn').addEventListener('click', () => {
+  howOverlay.classList.add('hidden');
+  localStorage.setItem('flood-played', '1');
+});
+
+document.getElementById('helpBtn').addEventListener('click', () => {
+  howOverlay.classList.remove('hidden');
 });
 
 document.getElementById('newBtn').addEventListener('click', () => {
